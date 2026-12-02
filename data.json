@@ -1,0 +1,32 @@
+[
+    {
+        "nama_perusahaan": "CV Sinar Jaya",
+        "posisi": "1",
+        "kuota": 2,
+        "status": "Dibuka"
+    },
+    {
+        "nama_perusahaan": "Toko Sumber Rejeki",
+        "posisi": "Kasir",
+        "kuota": 1,
+        "status": "Proses"
+    },
+    {
+        "nama_perusahaan": "Bengkel Motor Maju",
+        "posisi": "Montir",
+        "kuota": 3,
+        "status": "Ditutup"
+    },
+    {
+        "nama_perusahaan": "awewe",
+        "posisi": "2",
+        "kuota": 1,
+        "status": "Dibuka"
+    },
+    {
+        "nama_perusahaan": "qq",
+        "posisi": "qq",
+        "kuota": 2,
+        "status": "Dibuka"
+    }
+]
