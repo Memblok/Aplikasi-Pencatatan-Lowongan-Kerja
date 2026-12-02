@@ -94,5 +94,7 @@ _(tempel link Google Drive atau YouTube di sini)_
 
 ## Catatan Bantuan AI
 
-_(tulis bagian mana yang dibantu AI, misalnya: "Bagian README dan pengecekan error dibantu AI,
+semua bagian dari project ini dibantu oleh ai. tetapi saya menambahkan beberapa kode agar memperbagus experience yg diberikan dan memperbaiki bug yang ada
+
+_ulis bagian mana yang dibantu AI, misalnya: "Bagian README dan pengecekan error dibantu AI,
 kode utama ditulis dan dipahami sendiri.")_
