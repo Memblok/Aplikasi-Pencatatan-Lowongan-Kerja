@@ -47,7 +47,6 @@ def input_angka(label):
         if jumlah is not None:
             return jumlah
         print("Input harus angka bulat lebih dari 0.")
-        
         input("tekan enter untuk kembali...")
 
 
@@ -71,8 +70,8 @@ def menu_tambah(data):
     posisi = input_teks("Posisi          : ")
     kuota = input_angka("Kuota           : ")
     logika.tambah_data(data, nama_perusahaan, posisi, kuota)
-    db_manager.save_data(data)
-    print("Lowongan berhasil ditambahkan.")
+    if db_manager.save_data(data):
+        print("Lowongan berhasil ditambahkan.")
     input("tekan enter untuk kembali...")
 
 
@@ -98,29 +97,23 @@ def menu_ubah(data):
     if pilihan == "1":
         nilai = input_teks("Nama perusahaan baru : ")
         logika.ubah_data(data, nomor, "nama_perusahaan", nilai)
-        input("tekan enter untuk kembali...")
     elif pilihan == "2":
         nilai = input_teks("Posisi baru : ")
         logika.ubah_data(data, nomor, "posisi", nilai)
-        input("tekan enter untuk kembali...")
     elif pilihan == "3":
         nilai = input_angka("Kuota baru : ")
         logika.ubah_data(data, nomor, "kuota", nilai)
-        input("tekan enter untuk kembali...")
     else:
         while True:
             teks = input("Status baru (Dibuka/Proses/Ditutup) : ")
             nilai = logika.validasi_status(teks)
             if nilai is not None:
-                input("tekan enter untuk kembali...")
                 break
             print("Status harus Dibuka, Proses, atau Ditutup.")
-            
-        input("tekan enter untuk kembali...")
         logika.ubah_data(data, nomor, "status", nilai)
 
-    db_manager.save_data(data)
-    print("Lowongan berhasil diubah.")
+    if db_manager.save_data(data):
+        print("Lowongan berhasil diubah.")
     input("tekan enter untuk kembali...")
 
 
@@ -135,8 +128,8 @@ def menu_hapus(data):
         print("Hapus dibatalkan.")
         return
     logika.hapus_data(data, nomor)
-    db_manager.save_data(data)
-    print("Lowongan berhasil dihapus.")
+    if db_manager.save_data(data):
+        print("Lowongan berhasil dihapus.")
     input("tekan enter untuk kembali...")
     
 
@@ -161,31 +154,39 @@ def menu_cari(data):
     for nomor in hasil:
         item = data[nomor - 1]
         print(f"{nomor}. {item['nama_perusahaan']} - {item['posisi']} - kuota {item['kuota']} - {item['status']}")
-        input("tekan enter untuk kembali...")
+    input("tekan enter untuk kembali...")
 
 
 def main():
     data = db_manager.load_data()
     while True:
         tampilkan_menu()
-        pilihan = input("Pilih menu : ").strip()
-        if pilihan == "1":
-            menu_tambah(data)
-        elif pilihan == "2":
-            tampilkan_data(data)
-        elif pilihan == "3":
-            menu_ubah(data)
-        elif pilihan == "4":
-            menu_hapus(data)
-        elif pilihan == "5":
-            menu_rekap(data)
-        elif pilihan == "6":
-            menu_cari(data)
-        elif pilihan == "0":
-            print("Terima kasih.")
+        try:
+            pilihan = input("Pilih menu : ").strip()
+            if pilihan == "1":
+                menu_tambah(data)
+            elif pilihan == "2":
+                tampilkan_data(data)
+            elif pilihan == "3":
+                menu_ubah(data)
+            elif pilihan == "4":
+                menu_hapus(data)
+            elif pilihan == "5":
+                menu_rekap(data)
+            elif pilihan == "6":
+                menu_cari(data)
+            elif pilihan == "0":
+                print("Terima kasih.")
+                break
+            else:
+                print("Menu tidak ada. Pilih 0 sampai 6.")
+                input("tekan enter untuk kembali...")
+        except (KeyboardInterrupt, EOFError):
+            print("\nProgram dihentikan.")
             break
-        else:
-            print("Menu tidak ada. Pilih 0 sampai 6.")
+        except Exception as e:
+            print("Terjadi kesalahan:", e)
+            print("Data terakhir tetap aman di file.")
             input("tekan enter untuk kembali...")
             
 
